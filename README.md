@@ -1,3 +1,5 @@
+[![Donate with PayPal.me](https://img.shields.io/badge/Donate-PayPal.me-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/VitalijBleich)
+
 # kbm2pad
 
 **Play PS5 games over Remote Play with keyboard and mouse.**
