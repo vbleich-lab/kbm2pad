@@ -1,163 +1,172 @@
 # kbm2pad
 
-**PS5-Spiele über Remote Play mit Tastatur und Maus spielen.**
+**Play PS5 games over Remote Play with keyboard and mouse.**
 
-kbm2pad macht aus Tastatur und Maus einen virtuellen DualShock-4-Controller. chiaki-ng oder die offizielle App „PS Remote Play“ sehen diesen Controller wie ein echtes Gamepad am USB-Kabel und schicken die Eingaben an die PS5.
+kbm2pad turns your keyboard and mouse into a virtual DualShock 4 controller. chiaki-ng or Sony's official PS Remote Play app sees that controller like a real gamepad on a USB cable and sends the input to the PS5.
 
 ```
-Tastatur / Maus  →  kbm2pad  →  virtueller DualShock 4  →  chiaki-ng oder PS Remote Play  →  PS5
+keyboard / mouse  →  kbm2pad  →  virtual DualShock 4  →  chiaki-ng or PS Remote Play  →  PS5
 ```
 
-Gebaut wurde es für GTA 6, mit eigener Belegung zu Fuß und im Fahrzeug. Die Tasten sind frei belegbar, es läuft also auch mit anderen Spielen.
+It was built for GTA 6, with separate layouts on foot and in a vehicle. Every key can be rebound, so it works with other games too.
 
-![Übersicht](docs/uebersicht.png)
+![Overview](docs/overview.png)
 
-## Was es kann
+## Features
 
-- **Maus als rechter Stick** zum Umsehen und Zielen, mit einstellbarem Tempo, Glättung und Kurve
-- **Zwei Belegungen**: eine zu Fuß, eine fürs Fahren (Gas und Bremse auf `W` / `S`)
-- **Fahrmodus per `F`**: lang drücken = einsteigen und Fahr-Belegung, kurz tippen = zu Fuß
-- **Einblendung im Spielfenster**, die zeigt, welche Belegung gerade gilt
-- **Stick-Modus für Minispiele** (z. B. Auto aufknacken): Die Maus bewegt beide Sticks und sie bleiben stehen
-- **Greift nur im Spielfenster**: In allen anderen Programmen arbeiten Maus und Tastatur normal
-- Oberfläche auf Deutsch, alle Einstellungen werden automatisch gespeichert
+- **Mouse as the right stick** for looking and aiming, with adjustable speed, smoothing and curve
+- **Two layouts**: one on foot, one for driving (throttle and brake on `W` / `S`)
+- **Driving mode on `F`**: hold = get in and switch to the driving layout, tap = on foot
+- **Overlay in the game window** that shows which layout is active
+- **Stick mode for minigames** (such as breaking into a car): the mouse moves both sticks and they stay where you leave them
+- **Only active in the game window**: mouse and keyboard work normally everywhere else
+- **Six languages**: English, Deutsch, Français, Español, Italiano, Português
+- All settings are saved automatically
 
-## Voraussetzungen
+## Requirements
 
-- Windows 10 oder 11 (64 Bit)
-- Eine PS5 mit eingeschaltetem Remote Play
-- [chiaki-ng](https://github.com/streetpea/chiaki-ng) oder die offizielle App [PS Remote Play](https://remoteplay.dl.playstation.net/remoteplay/lang/de/) von Sony
-- Der Treiber ViGEmBus – der Installer von kbm2pad richtet ihn mit ein
+- Windows 10 or 11 (64-bit)
+- A PS5 with Remote Play enabled
+- [chiaki-ng](https://github.com/streetpea/chiaki-ng) or Sony's official [PS Remote Play](https://remoteplay.dl.playstation.net/remoteplay/lang/en/) app
+- The ViGEmBus driver – the kbm2pad installer sets it up for you
 
 ## Installation
 
-1. Unter [Releases](../../releases/latest) die Datei **`kbm2pad-Setup.exe`** herunterladen.
-2. Die Datei starten. Windows zeigt eine SmartScreen-Warnung, weil die EXE nicht signiert ist: **Weitere Informationen → Trotzdem ausführen**.
-3. Im Setup auf **Installieren** klicken. Es kopiert das Programm, installiert den Controller-Treiber (ViGEmBus, fragt einmal nach Administratorrechten) und legt Verknüpfungen an.
+1. Download **`kbm2pad-Setup.exe`** from [Releases](../../releases/latest).
+2. Run it. Windows shows a SmartScreen warning because the EXE is not signed: **More info → Run anyway**.
+3. Pick your language at the top right and click **Install**. The setup copies the program, installs the controller driver (ViGEmBus, asks for administrator rights once) and creates shortcuts.
 
-Wer nichts installieren möchte, lädt stattdessen `kbm2pad.exe` herunter und startet sie direkt. Fehlt der Treiber, bietet das Programm die Installation an.
+If you would rather not install anything, download `kbm2pad.exe` and run it directly. If the driver is missing, the program offers to install it.
 
-## So spielst du
+## How to play
 
-1. **kbm2pad starten.** In der Übersicht muss „DualShock 4 verbunden“ stehen.
-2. **chiaki-ng oder PS Remote Play starten** und mit der PS5 verbinden. Immer in dieser Reihenfolge, damit die App den Controller findet. Keinen echten Controller zusätzlich am PC anschließen.
-3. **Ins Spielfenster klicken.** Ab jetzt steuern Maus und Tastatur den Controller.
-4. **Mit `F8` oder der Windows-Taste** bekommst du Maus und Tastatur zurück.
+1. **Start kbm2pad.** The overview must say "DualShock 4 connected".
+2. **Start chiaki-ng or PS Remote Play** and connect to your PS5. Always in this order, so the app finds the controller. Do not plug a real controller into the PC as well.
+3. **Click into the game window.** Mouse and keyboard now control the controller.
+4. **Press `F8` or the Windows key** to get mouse and keyboard back.
 
-| Taste | Wirkung |
+| Key | Effect |
 | --- | --- |
-| `F8` | kbm2pad an / aus |
-| `F9` | Fahr-Belegung an / aus, ohne eine Taste ans Spiel zu senden |
-| `F6` / `F7` | Maus langsamer / schneller |
+| `F8` | kbm2pad on / off |
+| `F9` | Driving layout on / off, without sending a button to the game |
+| `F6` / `F7` | Mouse slower / faster |
 
-## Standardbelegung
+## Default bindings
 
-Jede Taste lässt sich unter **Einstellungen → Tastenbelegung** ändern: Feld anklicken und die neue Taste drücken, Rechtsklick löscht die Belegung.
+Every key can be changed under **Settings → Key bindings**: click a field and press the new key, right-click clears the binding.
 
-![Tastenbelegung zu Fuß](docs/tasten-zu-fuss.png)
+![Key bindings on foot](docs/keys-on-foot.png)
 
-### Zu Fuß
+### On foot
 
-| Eingabe | Controller |
+| Input | Controller |
 | --- | --- |
-| `W` `A` `S` `D` | Linker Stick (laufen) |
-| Maus | Rechter Stick (umsehen, zielen) |
-| Linke Maustaste | R2 (schießen) |
-| Rechte Maustaste | L2 (zielen) |
-| `Leertaste` | □ |
-| `Shift` links | ✕ |
+| `W` `A` `S` `D` | Left stick (move) |
+| Mouse | Right stick (look, aim) |
+| Left mouse button | R2 (shoot) |
+| Right mouse button | L2 (aim) |
+| `Space` | □ |
+| Left `Shift` | ✕ |
 | `R` | ○ |
-| `F` | △ (ein- / aussteigen) |
-| `G` | △ (aussteigen, danach immer zu Fuß) |
+| `F` | △ (enter / exit) |
+| `G` | △ (exit, then always on foot) |
 | `Tab` | L1 |
 | `Q` | R1 |
-| `Strg` links | L3 |
-| `C` oder mittlere Maustaste | R3 |
-| `Alt` links (halten) | langsam gehen |
-| Pfeiltasten, Mausrad | Steuerkreuz |
-| `Esc` oder `M` | Options |
+| Left `Ctrl` | L3 |
+| `C` or middle mouse button | R3 |
+| Left `Alt` (hold) | Walk slowly |
+| Arrow keys, mouse wheel | D-pad |
+| `Esc` or `M` | Options |
 | `V` | Touchpad |
-| `Pos1` | PS-Taste |
-| `X` | Stick-Modus an / aus |
+| `Home` | PS button |
+| `X` | Stick mode on / off |
 
-### Im Fahrzeug
+### In a vehicle
 
-| Eingabe | Controller |
+| Input | Controller |
 | --- | --- |
-| `W` | R2 (Gas) |
-| `S` | L2 (Bremse, rückwärts) |
-| `A` `D` | Linker Stick (lenken) |
-| Maus | Rechter Stick (Kamera) |
-| `Leertaste` | R1 (Handbremse) |
-| Linke Maustaste oder `Tab` | L1 |
-| Rechte Maustaste oder `Q` | □ |
-| `Shift` links | ✕ |
+| `W` | R2 (throttle) |
+| `S` | L2 (brake, reverse) |
+| `A` `D` | Left stick (steer) |
+| Mouse | Right stick (camera) |
+| `Space` | R1 (handbrake) |
+| Left mouse button or `Tab` | L1 |
+| Right mouse button or `Q` | □ |
+| Left `Shift` | ✕ |
 | `R` | ○ |
-| `E` oder `Strg` links | L3 (Hupe) |
-| `Num 8` / `Num 5` | Linker Stick hoch / runter |
-| `F` / `G` | △ (aussteigen) |
+| `E` or left `Ctrl` | L3 (horn) |
+| `Numpad 8` / `Numpad 5` | Left stick up / down |
+| `F` / `G` | △ (exit) |
 
-![Tastenbelegung im Fahrzeug](docs/tasten-fahren.png)
+![Key bindings in a vehicle](docs/keys-driving.png)
 
-## Fahrmodus
+## Driving mode
 
-Das Spiel läuft auf der PS5, deshalb kann kbm2pad nicht erkennen, ob du gerade im Auto sitzt. Die Umschaltung hängt darum an der Taste, mit der du einsteigst:
+The game runs on the PS5, so kbm2pad cannot tell whether you are sitting in a car. Switching is therefore tied to the key you use to get in:
 
-- **`F` lang drücken** (ab 0,4 s): Einsteigen. Nach 1,5 s gilt die Fahr-Belegung.
-- **`F` kurz tippen**: △ ohne Fahrzeug, oder aussteigen. Danach gilt die Belegung zu Fuß.
-- **`G`**: Aussteigen, danach gilt immer die Belegung zu Fuß.
-- **`F9`**: Belegung von Hand umschalten, falls sie einmal nicht passt.
+- **Hold `F`** (0.4 s or longer): get in. After 1.5 s the driving layout is active.
+- **Tap `F`**: △ without a vehicle, or get out. The on-foot layout is active afterwards.
+- **`G`**: get out, and the on-foot layout is always active afterwards.
+- **`F9`**: switch the layout by hand if it ever does not match.
 
-Oben im Spielfenster zeigt eine kleine Einblendung, welche Belegung gilt:
+A small overlay at the top of the game window shows which layout is active:
 
-![Einblendung: ZU FUSS, FAHREN in 1,2 s, FAHREN](docs/einblendung-modus.png)
+![Overlay: ON FOOT, DRIVING in 1.2 s, DRIVING](docs/overlay-mode.png)
 
-Haltezeit, Verzögerung, Ton und Einblendung stellst du unter **Einstellungen → Fahrmodus** ein. Dort lässt sich die Automatik auch ganz abschalten.
+Hold duration, delay, sound and overlay are set under **Settings → Driving mode**. You can also turn the automatic switching off completely there.
 
-![Einstellungen Fahrmodus](docs/fahrmodus.png)
+![Driving mode settings](docs/driving-mode.png)
 
-## Stick-Modus für Minispiele
+## Stick mode for minigames
 
-Manche Minispiele verlangen, beide Sticks langsam zu bewegen und in einer Stellung zu halten, zum Beispiel beim Aufknacken eines Autos. Dafür gibt es den Stick-Modus:
+Some minigames want you to move both sticks slowly and hold them in position, for example when breaking into a car. That is what stick mode is for:
 
-- **`X`** schaltet ihn ein und aus.
-- **Die Maus bewegt den rechten Stick**, und er bleibt stehen, wenn du die Maus loslässt.
-- **Der linke Stick folgt spiegelverkehrt**: Maus nach rechts heißt rechter Stick nach rechts, linker nach links.
-- **Rechte Maustaste** stellt beide Sticks zurück in die Mitte.
+- **`X`** turns it on and off.
+- **The mouse moves the right stick**, and it stays where it is when you stop moving the mouse.
+- **The left stick follows mirrored**: mouse to the right means right stick right, left stick left.
+- **Right mouse button** puts both sticks back in the center.
 
-![Einblendung im Stick-Modus](docs/einblendung-stick.png)
+![Overlay in stick mode](docs/overlay-stick.png)
 
-Das Spiegeln lässt sich unter **Einstellungen → Maus** abschalten. Dann bewegt die Maus den rechten Stick und mit gehaltener linker Maustaste den linken.
+Mirroring can be turned off under **Settings → Mouse**. The mouse then moves the right stick, and the left stick while you hold the left mouse button.
 
-## Maus einstellen
+## Mouse settings
 
-Unter **Einstellungen → Maus** stellst du Tempo, Glättung, Kurve und die Y-Achse ein.
+Speed, smoothing, curve and the Y axis are set under **Settings → Mouse**.
 
-![Einstellungen Maus](docs/maus.png)
+![Mouse settings](docs/mouse.png)
 
-Fühlt sich das Zielen träge an, hilft im Spiel selbst am meisten: Zielempfindlichkeit hoch, Totzone so klein wie möglich, Zielbeschleunigung aus.
+If aiming feels sluggish, the game's own settings help the most: raise the aim sensitivity, set the dead zone as low as possible and turn aim acceleration off.
 
-## Mit PS Remote Play statt chiaki-ng
+## Languages
 
-Unter **Einstellungen → Allgemein → Spielen über** wählst du, in welchem Programm kbm2pad greift. Voreingestellt sind chiaki-ng und PS Remote Play zusammen. Für ein anderes Programm trägst du einen Teil seines EXE-Namens ein.
+The interface starts in English. Change it under **Settings → General → Language**; the change applies immediately. The installer has the same choice at the top right and passes it on to the program.
 
-## Wenn etwas nicht geht
+![The interface in German, French, Spanish and Italian](docs/languages.png)
 
-| Problem | Lösung |
+Translations live in [`kbm2pad_i18n.py`](kbm2pad_i18n.py). To add a language, add its code and name to `LANGS` and one more column to each row. Corrections from native speakers are welcome.
+
+## Using PS Remote Play instead of chiaki-ng
+
+Under **Settings → General → Play via** you choose in which program kbm2pad is active. The default is chiaki-ng and PS Remote Play together. For a different program, enter part of its EXE name.
+
+## Troubleshooting
+
+| Problem | Solution |
 | --- | --- |
-| „Kein virtueller Controller“ | Der ViGEmBus-Treiber fehlt. Setup noch einmal ausführen oder im Programm auf „Treiber installieren“ klicken, danach kbm2pad neu starten. |
-| Das Spiel reagiert nicht | Erst kbm2pad starten, dann chiaki-ng oder PS Remote Play. In der Übersicht muss „Aktiv“ stehen, sobald das Spielfenster vorne ist. |
-| Übersicht bleibt auf „Bereit“ | Der Programmname unter Einstellungen → Allgemein passt nicht zum Streaming-Programm. |
-| Maus und Tastatur hängen im Spiel fest | `F8` oder die Windows-Taste drücken. |
-| Falsche Belegung im Auto oder zu Fuß | `F9` schaltet um. |
+| "No virtual controller" | The ViGEmBus driver is missing. Run the setup again or click "Install driver" in the program, then restart kbm2pad. |
+| The game does not react | Start kbm2pad first, then chiaki-ng or PS Remote Play. The overview must say "Active" as soon as the game window is in front. |
+| The overview stays on "Ready" | The program name under Settings → General does not match your streaming program. |
+| Mouse and keyboard are stuck in the game | Press `F8` or the Windows key. |
+| Wrong layout in the car or on foot | `F9` switches it. |
 
-## Stand
+## Status
 
-Geprüft sind die Umsetzung der Eingaben, die Umschaltlogik und die Oberfläche, jeweils mit simulierten Eingaben auf Windows 11. Ein Test in GTA 6 über eine echte PS5-Verbindung steht noch aus – Rückmeldungen dazu sind als [Issue](../../issues) willkommen.
+Input conversion, the switching logic and the interface have been checked with simulated input on Windows 11. A test in GTA 6 over a real PS5 connection is still outstanding – feedback is welcome as an [issue](../../issues). The translations other than English and German have not been reviewed by native speakers.
 
-## Aus dem Quellcode starten
+## Running from source
 
-Benötigt wird Python 3.11 oder neuer.
+Python 3.11 or newer is required.
 
 ```powershell
 pip install -r requirements.txt
@@ -167,9 +176,9 @@ pip install -r requirements.txt
 python kbm2pad_gui.pyw
 ```
 
-`pip install vgamepad` richtet dabei auch den ViGEmBus-Treiber ein. Ohne Treiber zeigt `python kbm2pad.py --dry-run` nur die berechneten Controller-Werte an.
+`pip install vgamepad` also sets up the ViGEmBus driver. Without the driver, `python kbm2pad.py --dry-run` just prints the computed controller values.
 
-Die beiden EXE-Dateien baut `build.ps1` mit PyInstaller in den Ordner `dist`:
+`build.ps1` builds both EXE files into the `dist` folder with PyInstaller:
 
 ```powershell
 pip install pyinstaller
@@ -179,15 +188,18 @@ pip install pyinstaller
 .\build.ps1
 ```
 
-| Datei | Inhalt |
+| File | Contents |
 | --- | --- |
-| `kbm2pad.py` | Engine: Tastatur- und Maus-Hooks, Umrechnung, virtueller Controller |
-| `kbm2pad_gui.pyw` | Oberfläche und Einblendung |
+| `kbm2pad.py` | Engine: keyboard and mouse hooks, conversion, virtual controller |
+| `kbm2pad_gui.pyw` | Interface and overlay |
+| `kbm2pad_i18n.py` | Interface languages |
 | `kbm2pad_setup.py` | Installer |
-| `build.ps1` | Baut `kbm2pad.exe` und `kbm2pad-Setup.exe` |
+| `build.ps1` | Builds `kbm2pad.exe` and `kbm2pad-Setup.exe` |
 
-## Hinweise
+Code comments are currently in German.
 
-- kbm2pad ist ein privates Hobbyprojekt und steht in keiner Verbindung zu Sony Interactive Entertainment oder Rockstar Games. PlayStation, PS5, DualShock und GTA sind Marken ihrer jeweiligen Inhaber.
-- Tastatur und Maus können in Online-Spielen gegen die Regeln des Spiels oder der Plattform verstoßen. Die Nutzung geschieht auf eigene Verantwortung.
-- Die EXE-Dateien enthalten Komponenten Dritter: [ViGEmBus und ViGEmClient](https://github.com/nefarius/ViGEmBus) (Nefarius Software Solutions, BSD-3-Clause), [vgamepad](https://github.com/yannbouteiller/vgamepad) (Yann Bouteiller, MIT), [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) (Tom Schimansky, MIT).
+## Notes
+
+- kbm2pad is a private hobby project and is not affiliated with Sony Interactive Entertainment or Rockstar Games. PlayStation, PS5, DualShock and GTA are trademarks of their respective owners.
+- Keyboard and mouse can be against the rules of a game or platform in online play. Use it at your own risk.
+- The EXE files contain third-party components: [ViGEmBus and ViGEmClient](https://github.com/nefarius/ViGEmBus) (Nefarius Software Solutions, BSD-3-Clause), [vgamepad](https://github.com/yannbouteiller/vgamepad) (Yann Bouteiller, MIT), [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) (Tom Schimansky, MIT).

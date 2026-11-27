@@ -69,6 +69,7 @@ DEFAULTS = {
     # nur aktiv, wenn eines dieser Programme vorne ist (Teile des EXE-Namens, mit Komma getrennt; "" = immer)
     "foreground_exe": "chiaki, RemotePlay",
     "start_enabled": True,
+    "language": "en",             # Sprache der Oberflaeche (siehe kbm2pad_i18n.LANGS)
     "mouse_sens": 0.020,          # Stick-Ausschlag pro Maus-Zaehler
     "mouse_y_scale": 1.0,
     "invert_y": False,
@@ -689,8 +690,8 @@ def stop():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Tastatur/Maus -> virtueller DS4 fuer chiaki-ng (ohne Oberflaeche)")
-    ap.add_argument("--dry-run", action="store_true", help="keinen Controller anlegen, nur Werte anzeigen")
+    ap = argparse.ArgumentParser(description="keyboard/mouse -> virtual DS4 for PS5 Remote Play (no interface)")
+    ap.add_argument("--dry-run", action="store_true", help="create no controller, only print the values")
     ap.add_argument("--exit-after", type=float, default=0, help=argparse.SUPPRESS)
     args = ap.parse_args()
     S.verbose = True
@@ -701,18 +702,17 @@ def main():
         try:
             pad = VPad()
         except Exception as e:
-            print(f"Virtueller Controller konnte nicht angelegt werden: {e}\n"
-                  "Bitte 'pip install vgamepad' ausfuehren (installiert den ViGEmBus-Treiber) "
-                  "oder mit --dry-run testen.")
+            print(f"The virtual controller could not be created: {e}\n"
+                  "Run 'pip install vgamepad' (installs the ViGEmBus driver) or test with --dry-run.")
             return 1
-    print("kbm2pad laeuft.  F8 an/aus | F9 Fahrmodus | F6/F7 Maus-Empfindlichkeit | Fenster schliessen = Ende",
+    print("kbm2pad is running.  F8 on/off | F9 driving mode | F6/F7 mouse sensitivity | close window = quit",
           flush=True)
     if args.exit_after:
         threading.Timer(args.exit_after, stop).start()
     th = start(pad)
     while th.is_alive():
         th.join(0.2)
-    print("Beendet." if not S.error else f"Fehler: {S.error}")
+    print("Stopped." if not S.error else f"Error: {S.error}")
     return 0
 
 
